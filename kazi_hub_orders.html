@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
 <meta name="description" content="KAZI HUB is a Ugandan marketplace helping customers discover local products, shops and services.">
 <title>KAZI HUB | Uganda Marketplace</title>
 <style>
@@ -36,7 +37,7 @@ footer{margin-top:42px;background:#151515;color:#fff;padding:32px 20px}.foot{max
 <div class="field"><label for="description">Short description</label><textarea id="description" maxlength="240" placeholder="Describe the item, condition, size or service briefly"></textarea></div><div class="two"><div class="field"><label for="price">Price in UGX</label><input id="price" type="number" min="0" required placeholder="50000"></div><div class="field"><label for="category">Category</label><select id="category"><option>Fashion</option><option>Electronics</option><option>Food</option><option>Services</option></select></div></div><div class="field"><label for="place">District / town</label><input id="place" required placeholder="e.g. Kampala"></div><button class="btn red" type="submit">Submit listing for review</button><p class="hint">Only submit a business contact number you are allowed to share. Ask a parent or trusted adult to help manage the seller account if needed.</p></form></div><div id="mine"></div><div class="box" style="margin-top:18px"><div class="eyebrow">SELLER WORKSPACE</div><h3>Order manager</h3><p class="hint">When a customer places an order through WhatsApp, record it here yourself. WhatsApp messages do not automatically import into KAZI HUB.</p><div id="orderLoginHint" class="hint">Sign in to manage your orders.</div><form id="orderForm" hidden><div class="two"><div class="field"><label for="orderProduct">Product name</label><input id="orderProduct" maxlength="120" required placeholder="e.g. Sneakers"></div><div class="field"><label for="orderQuantity">Quantity</label><input id="orderQuantity" type="number" min="1" max="10000" value="1" required></div></div><div class="two"><div class="field"><label for="orderSize">Size (optional)</label><input id="orderSize" maxlength="40" placeholder="e.g. 32"></div><div class="field"><label for="orderColour">Colour (optional)</label><input id="orderColour" maxlength="40" placeholder="e.g. Yellow"></div></div><div class="field"><label for="orderPrice">Unit price in UGX (optional)</label><input id="orderPrice" type="number" min="0" step="0.01" placeholder="e.g. 45000"></div><div class="field"><label for="orderNotes">Notes (optional; do not enter private customer information)</label><textarea id="orderNotes" maxlength="500" placeholder="Delivery arrangement or other order notes"></textarea></div><button class="btn red" type="submit">Save order</button></form><div id="ordersList" class="hint">Your saved orders will appear here.</div></div></section>
 <section class="box"><h2>Simple for buyers and sellers</h2><div class="two"><div><b>For customers</b><p class="hint">Search, compare listings, choose a seller and ask questions directly on WhatsApp.</p></div><div><b>For businesses</b><p class="hint">Create a product listing, show your location and receive enquiries from interested customers.</p></div></div></section>
 </main><footer><div class="foot"><div><div class="logo">KAZI<span>HUB.</span></div><p>Discover. Connect. Shop.</p></div><div><b>Launching across Uganda</b><p>Contact • About • Seller support</p><p>© 2026 KAZI HUB — Marketplace preview</p></div></div></footer><div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
 <script>
 const SUPABASE_URL="https://torewasddsutuxhbckin.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_GEzL5omDBQCjLhQ2XnW5eQ_XCWMLgDt";
@@ -64,7 +65,7 @@ function renderOrders(){
   if(!user){el("ordersList").innerHTML="";return;}
   if(!sellerOrders.length){el("ordersList").innerHTML='<p class="hint">No orders recorded yet. Add the first order using the form above.</p>';return;}
   const statuses=["new","confirmed","preparing","ready","completed","cancelled"];
-  el("ordersList").innerHTML=sellerOrders.map(o=>`<article class="order-card"><div class="order-top"><b>${safe(o.product_name)}</b><span class="order-status">${safe(o.status)}</span></div><div class="hint">${o.item_size?"Size: "+safe(o.item_size)+" · ":""}${o.item_colour?"Colour: "+safe(o.item_colour)+" · ":""}Qty: ${o.quantity}${o.unit_price_ugx!==null?" · Unit: "+cash(o.unit_price_ugx)+" · Total: "+cash(Number(o.unit_price_ugx)*o.quantity):""}</div>${o.notes?`<p class="hint">${safe(o.notes)}</p>`:""}<div class="order-controls"><label class="hint" for="status-${safe(o.id)}">Update status</label><select id="status-${safe(o.id)}">${statuses.map(st=>`<option value="${st}" ${o.status===st?"selected":""}>${st.charAt(0).toUpperCase()+st.slice(1)}</option>`).join("")}</select><button class="btn black" type="button" onclick="saveOrderStatus('${safe(o.id)}')">Save status</button></div></article>`).join("");
+  el("ordersList").innerHTML=sellerOrders.map(o=>`<article class="order-card"><div class="order-top"><b>${safe(o.product_name)}</b><span class="order-status">${safe(o.status)}</span></div><div class="hint">${o.item_size?"Size: "+safe(o.item_size)+" · ":""}${o.item_colour?"Colour: "+safe(o.item_colour)+" · ":""}Qty: ${o.quantity}${o.unit_price_ugx!==null?" · Unit: "+cash(o.unit_price_ugx)+" · Total: "+cash(Number(o.unit_price_ugx)*o.quantity):""}</div>${o.notes?`<p class="hint">${safe(o.notes)}</p>`:""}<div class="order-controls"><label class="hint" for="status-${safe(o.id)}">Update status</label><select id="status-${safe(o.id)}" data-status-for="${safe(o.id)}">${statuses.map(st=>`<option value="${st}" ${o.status===st?"selected":""}>${st.charAt(0).toUpperCase()+st.slice(1)}</option>`).join("")}</select><button class="btn black" type="button" data-action="save-order-status" data-id="${safe(o.id)}">Save status</button></div></article>`).join("");
 }
 async function refreshOrders(){
   if(!user){sellerOrders=[];renderOrders();return;}
@@ -74,12 +75,16 @@ async function refreshOrders(){
 }
 async function saveOrderStatus(id){
   if(!user)return;
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return;
   const status=el("status-"+id)?.value;
   const {error}=await db.from("seller_orders").update({status,updated_at:new Date().toISOString()}).eq("id",id).eq("seller_id",user.id);
   if(error){notify("Could not update order: "+error.message);return;}
   await refreshOrders();notify("Order status updated.");
 }
-window.saveOrderStatus=saveOrderStatus;
+el("ordersList").addEventListener("click",e=>{
+  const button=e.target.closest('[data-action="save-order-status"]');
+  if(button)saveOrderStatus(button.dataset.id);
+});
 el("orderForm").addEventListener("submit",async e=>{
   e.preventDefault();if(!user){notify("Sign in first to save an order.");return;}
   const product_name=el("orderProduct").value.trim(),quantity=Number(el("orderQuantity").value),rawPrice=el("orderPrice").value.trim();
@@ -94,7 +99,7 @@ function render(){
  const term=el("q").value.toLowerCase().trim(),place=el("district").value;
  let list=items.filter(x=>(cat==="All"||x.cat===cat)&&(!place||x.place.toLowerCase().includes(place.toLowerCase()))&&(`${x.name} ${x.shop} ${x.cat} ${x.place} ${x.description||""}`).toLowerCase().includes(term));
  if(el("sort").value==="low")list.sort((a,b)=>a.price-b.price);if(el("sort").value==="high")list.sort((a,b)=>b.price-a.price);
- el("grid").innerHTML=list.length?list.map(x=>`<article class="card"><div class="art">${safe(x.emoji||"🛍️")}</div><div class="body"><h3>${safe(x.name)}</h3><div class="price">${cash(x.price)}</div><div class="meta">${safe(x.shop)} · ${safe(x.place)} · ${safe(x.cat)}</div>${x.description?`<p class="hint">${safe(x.description)}</p>`:""}${x.demo?'<div class="hint" style="margin-bottom:10px">Sample listing</div>':""}<button class="btn black" type="button" onclick="whatsapp('${safe(x.id)}')">Chat on WhatsApp</button></div></article>`).join(""):'<div class="empty">No listings match. Try another category or location.</div>';
+ el("grid").innerHTML=list.length?list.map(x=>`<article class="card"><div class="art">${safe(x.emoji||"🛍️")}</div><div class="body"><h3>${safe(x.name)}</h3><div class="price">${cash(x.price)}</div><div class="meta">${safe(x.shop)} · ${safe(x.place)} · ${safe(x.cat)}</div>${x.description?`<p class="hint">${safe(x.description)}</p>`:""}${x.demo?'<div class="hint" style="margin-bottom:10px">Sample listing</div>':""}<button class="btn black" type="button" data-action="whatsapp" data-id="${safe(x.id)}">Chat on WhatsApp</button></div></article>`).join(""):'<div class="empty">No listings match. Try another category or location.</div>';
 }
 function whatsapp(id){const x=items.find(v=>v.id===id);if(!x)return;let p=String(x.phone||"").replace(/\D/g,"");if(p.startsWith("0"))p="256"+p.slice(1);if(p.length<10||p.length>15){notify("This sample listing has no seller WhatsApp number yet.");return;}window.open("https://wa.me/"+p+"?text="+encodeURIComponent("Hello, I found "+x.name+" on KAZI HUB. Is it available?"),"_blank","noopener,noreferrer");}
 function updateAuthUI(){el("authStatus").textContent=user?"Signed in. You can submit a listing.":"Not signed in. Sign in before submitting a listing.";el("signout").hidden=!user;el("signup").disabled=!!user;el("signin").disabled=!!user;}
@@ -113,6 +118,10 @@ async function signin(){const email=el("accountEmail").value.trim(),password=el(
 async function signout(){const {error}=await db.auth.signOut();if(error){notify(error.message);return;}user=null;mine=[];sellerOrders=[];updateAuthUI();await refreshListings();notify("Signed out.");}
 document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));b.classList.add("active");cat=b.dataset.cat;render();}));
 el("search").addEventListener("click",render);el("q").addEventListener("input",render);el("district").addEventListener("change",render);el("sort").addEventListener("change",render);
+el("grid").addEventListener("click",e=>{
+ const button=e.target.closest('[data-action="whatsapp"]');
+ if(button)whatsapp(button.dataset.id);
+});
 el("signup").addEventListener("click",signup);el("signin").addEventListener("click",signin);el("signout").addEventListener("click",signout);
 el("form").addEventListener("submit",async e=>{
  e.preventDefault();if(!user){notify("Please create a seller account or sign in first.");return;}

@@ -1,0 +1,176 @@
+<index html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="description" content="KAZI HUB is a Ugandan marketplace helping customers discover local products, shops and services.">
+<title>KAZI HUB | Uganda Marketplace</title>
+<style>
+:root{--red:#e53935;--dark:#151515;--muted:#6b7280;--line:#e8e8e8;--bg:#f7f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,Helvetica,sans-serif}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}
+.announce{background:#111;color:#eee;text-align:center;padding:8px;font-size:12px;letter-spacing:.4px}
+header{background:#fff;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line)}.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px}.logo{font-size:26px;font-weight:950;letter-spacing:-1.5px;white-space:nowrap}.logo span{color:var(--red)}
+.search{display:flex;flex:1;background:#f1f1f1;border-radius:10px;padding:4px}.search input{width:100%;border:0;outline:0;background:transparent;padding:10px}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:750;cursor:pointer}.red{background:var(--red);color:#fff}.black{background:#171717;color:#fff}.pale{background:#f0f0f0;color:#111}.navlinks{display:flex;gap:15px;font-size:13px;font-weight:700;white-space:nowrap}.navlinks a:hover{color:var(--red)}
+main{max-width:1180px;margin:25px auto;padding:0 20px}.hero{background:linear-gradient(115deg,#171717,#292929 68%,#571a1a);color:white;border-radius:20px;padding:44px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:15px}.eyebrow{font-size:11px;color:#ff7773;letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.03;margin:13px 0}.hero p{color:#ddd;max-width:570px;line-height:1.65}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-mark{width:210px;height:210px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;margin:auto;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff08;font-weight:950;font-size:36px;letter-spacing:-2px}.hero-mark span{color:#ff514c}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 15px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px;margin-top:5px}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.cat{border:1px solid var(--line);background:#fff;border-radius:12px;padding:16px 8px;font-weight:800;cursor:pointer}.cat span{display:block;font-size:26px;margin-bottom:7px}.cat.active,.cat:hover{border-color:var(--red)}
+.filters{display:flex;gap:9px;flex-wrap:wrap}.filters select,.filters input{border:1px solid var(--line);border-radius:9px;background:white;padding:10px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.art{height:140px;background:linear-gradient(135deg,#eee,#e2e2e2);display:grid;place-items:center;font-size:52px}.body{padding:13px}.body h3{font-size:15px;margin:0 0 8px}.price{font-size:17px;font-weight:900}.meta{font-size:12px;color:var(--muted);margin:7px 0 12px}.card .btn{width:100%}.empty{grid-column:1/-1;padding:25px;text-align:center;background:#fff;border:1px dashed #bbb;border-radius:12px;color:var(--muted)}
+.box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin-top:28px}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{border:1px solid #ddd;border-radius:8px;padding:11px;width:100%;background:#fff}.field textarea{min-height:70px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.seller-row{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:13px}
+footer{margin-top:42px;background:#151515;color:#fff;padding:32px 20px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot p{font-size:13px;color:#aaa}.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#151515;color:white;border-radius:9px;padding:12px 16px;z-index:9;font-size:13px}
+@media(max-width:850px){.nav{flex-wrap:wrap}.navlinks{order:3;width:100%;overflow:auto}.hero{grid-template-columns:1fr;padding:30px}.hero-mark{display:none}.products{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:500px){main{padding:0 13px}.nav{padding:12px 13px}.search{order:2;flex-basis:100%}.categories{grid-template-columns:repeat(2,1fr)}.hero{padding:25px 20px}.art{height:110px}.body{padding:10px}}
+</style></head>
+<body>
+<div class="announce">KAZI HUB • STARTING IN UGANDA • CONNECTING LOCAL BUSINESSES TO CUSTOMERS</div>
+<header><div class="nav">
+<a class="logo" href="#">KAZI<span>HUB.</span></a>
+<div class="search"><input id="q" placeholder="Search products, shops or services..." aria-label="Search marketplace"><button class="btn red" id="search">Search</button></div>
+<nav class="navlinks"><a href="#market">Marketplace</a><a href="#categories">Categories</a><a href="#sell">Sell on KAZI</a></nav>
+<a class="btn black" href="#sell">Open a shop</a>
+</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">UGANDA'S LOCAL MARKETPLACE</div><h1>Discover local.<br><span style="color:#ff514c">Shop smarter.</span></h1><p>Explore products and services from businesses across Uganda. Find what you need, then chat directly with the seller on WhatsApp to confirm details and arrange your order.</p><div class="hero-actions"><a class="btn red" href="#market">Explore marketplace</a><a class="btn pale" href="#sell">List your business</a></div></div><div class="hero-mark">KAZI<span>HUB</span></div></section>
+<section id="categories"><div class="section-head"><div><h2>Browse categories</h2><div class="muted">Find something from a local business.</div></div></div>
+<div class="categories"><button class="cat active" data-cat="All"><span>🛍️</span>All items</button><button class="cat" data-cat="Fashion"><span>👟</span>Fashion</button><button class="cat" data-cat="Electronics"><span>📱</span>Electronics</button><button class="cat" data-cat="Food"><span>🍲</span>Food</button><button class="cat" data-cat="Services"><span>🛠️</span>Services</button></div></section>
+<section id="market"><div class="section-head"><div><h2>Explore marketplace</h2><div class="muted">Demonstration listings until real sellers join.</div></div><div class="filters"><select id="district"><option value="">All Uganda</option><option>Kampala</option><option>Wakiso</option><option>Entebbe</option><option>Mbarara</option><option>Jinja</option><option>Gulu</option><option>Mbale</option><option>Other</option></select><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div><div class="products" id="grid"></div></section>
+<section class="box" id="sell"><div class="two"><div><div class="eyebrow">GROW YOUR BUSINESS</div><h2>Start selling on KAZI HUB.</h2><p>Showcase your products or services to customers across Uganda. When a customer is interested, they can contact you directly on WhatsApp.</p><p class="hint">Your demo listings are saved on this device only. Other people cannot see them yet. Before public launch, we will connect secure seller accounts, a shared database and listing review.</p><h3>How WhatsApp ordering works</h3><p class="hint">Customers choose “Chat on WhatsApp”, review the product with you, confirm price and availability, and agree on delivery and payment directly. Never send money before checking a seller and the order details.</p></div>
+<form id="form"><div class="field"><label for="shop">Business name</label><input id="shop" required placeholder="Your shop or business"></div><div class="field"><label for="phone">WhatsApp number (with country code)</label><input id="phone" required placeholder="2567XXXXXXXX" inputmode="tel"></div><div class="field"><label for="title">Product or service name</label><input id="title" required maxlength="80" placeholder="What are you offering?"></div>
+<div class="field"><label for="description">Short description</label><textarea id="description" maxlength="240" placeholder="Describe the item, condition, size or service briefly"></textarea></div><div class="two"><div class="field"><label for="price">Price in UGX</label><input id="price" type="number" min="0" required placeholder="50000"></div><div class="field"><label for="category">Category</label><select id="category"><option>Fashion</option><option>Electronics</option><option>Food</option><option>Services</option></select></div></div><div class="field"><label for="place">District / town</label><input id="place" required placeholder="e.g. Kampala"></div><button class="btn red" type="submit">Add listing to this demo</button><p class="hint">Use a business contact number with permission. Do not enter private personal details.</p></form></div><div id="mine"></div></section>
+<section class="box"><h2>Simple for buyers and sellers</h2><div class="two"><div><b>For customers</b><p class="hint">Search, compare listings, choose a seller and ask questions directly on WhatsApp.</p></div><div><b>For businesses</b><p class="hint">Create a product listing, show your location and receive enquiries from interested customers.</p></div></div></section>
+</main><footer><div class="foot"><div><div class="logo">KAZI<span>HUB.</span></div><p>Discover. Connect. Shop.</p></div><div><b>Launching across Uganda</b><p>Contact • About • Seller support</p><p>© 2026 KAZI HUB — Prototype</p></div></div></footer><div class="toast" id="toast"></div>
+<script>
+const demo=[
+{id:"demo-1",name:"Everyday sneakers",shop:"Sample Fashion Store",price:85000,cat:"Fashion",place:"Kampala",phone:"",description:"Sample listing only.",emoji:"👟",demo:true},
+{id:"demo-2",name:"Wireless headphones",shop:"Sample Tech Shop",price:65000,cat:"Electronics",place:"Wakiso",phone:"",description:"Sample listing only.",emoji:"🎧",demo:true},
+{id:"demo-3",name:"Fresh lunch combo",shop:"Sample Food Corner",price:12000,cat:"Food",place:"Mbarara",phone:"",description:"Sample listing only.",emoji:"🍱",demo:true},
+{id:"demo-4",name:"Phone repair service",shop:"Sample Repair Services",price:30000,cat:"Services",place:"Jinja",phone:"",description:"Sample listing only.",emoji:"🔧",demo:true}
+];
+const STORAGE_KEY="kazihub_seller_listings_v1";
+const el=id=>document.getElementById(id);
+const cash=n=>"UGX "+Number(n).toLocaleString("en-UG");
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cat="All";
+function validListingId(id){
+  return typeof id==="string" && /^(?:demo-[1-4]|seller-[0-9]{13})$/.test(id);
+}
+function loadMine(){
+  try {
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+    if(!Array.isArray(saved))return[];
+    return saved.filter(x=>{
+      if(!x||typeof x!== "object")return false;
+      if(!validListingId(x.id)||typeof x.name!== "string"||typeof x.shop!== "string"||typeof x.place!== "string")return false;
+      if(typeof x.phone!== "string"||typeof x.cat!== "string"||typeof x.description!== "string")return false;
+      return Number.isFinite(Number(x.price))&&Number(x.price)>0;
+    }).slice(0,100);
+  } catch(e){ return []; }
+}
+let mine=loadMine();
+let items=[...demo,...mine];
+function saveMine(){
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(mine)); return true; }
+  catch(e){ notify("This browser could not save the listing. Check device storage."); return false; }
+}
+function notify(s){
+  el("toast").textContent=s;
+  el("toast").style.display="block";
+  clearTimeout(notify.timer);
+  notify.timer=setTimeout(()=>el("toast").style.display="none",3000);
+}
+function renderMine(){
+  el("mine").innerHTML = mine.length
+    ? '<h3>Your listings on this device</h3>'+mine.map(x=>`<div class="seller-row"><span><b>${safe(x.name)}</b> · ${safe(x.shop)} · ${safe(x.place)}<br><span class="hint">${cash(x.price)}</span></span><button class="btn pale" type="button" data-action="remove" data-id="${safe(x.id)}">Remove</button></div>`).join("")
+    : '<p class="hint">Your listings will appear here after you add them.</p>';
+}
+function render(){
+  const term=el("q").value.toLowerCase().trim(),place=el("district").value;
+  let list=items.filter(x=>
+    (cat==="All"||x.cat===cat) &&
+    (!place||x.place.toLowerCase()===place.toLowerCase()) &&
+    (`${x.name} ${x.shop} ${x.cat} ${x.place} ${x.description||""}`).toLowerCase().includes(term)
+  );
+  if(el("sort").value==="low")list.sort((a,b)=>a.price-b.price);
+  if(el("sort").value==="high")list.sort((a,b)=>b.price-a.price);
+  el("grid").innerHTML=list.length?list.map(x=>`
+    <article class="card">
+      <div class="art">${safe(x.emoji||"🛍️")}</div>
+      <div class="body">
+        <h3>${safe(x.name)}</h3>
+        <div class="price">${cash(x.price)}</div>
+        <div class="meta">${safe(x.shop)} · ${safe(x.place)} · ${safe(x.cat)}</div>
+        ${x.description?`<p class="hint">${safe(x.description)}</p>`:""}
+        ${x.demo?'<div class="hint" style="margin-bottom:10px">Sample listing</div>':""}
+        <button class="btn black" type="button" data-action="whatsapp" data-id="${safe(x.id)}">Chat on WhatsApp</button>
+      </div>
+    </article>`).join(""):'<div class="empty">No listings match. Try another category or location.</div>';
+}
+function whatsapp(id){
+  if(!validListingId(id))return;
+  const x=items.find(item=>item.id===id);
+  if(!x)return;
+  if(!x.phone){notify("This is a sample listing or has no seller WhatsApp number yet.");return;}
+  let p=x.phone.replace(/\D/g,"");
+  if(p.startsWith("0"))p="256"+p.slice(1);
+  if(p.length<10||p.length>15){notify("This seller's WhatsApp number is not valid.");return;}
+  const url="https://wa.me/"+p+"?text="+encodeURIComponent("Hello, I found "+x.name+" on KAZI HUB. Is it available?");
+  window.open(url,"_blank","noopener,noreferrer");
+}
+function removeListing(id){
+  if(!validListingId(id))return;
+  mine=mine.filter(x=>x.id!==id);
+  saveMine();
+  items=[...demo,...mine];
+  render();
+  renderMine();
+  notify("Listing removed from this device.");
+}
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));
+  b.classList.add("active");cat=b.dataset.cat;render();
+}));
+el("search").addEventListener("click",render);
+el("q").addEventListener("input",render);
+el("district").addEventListener("change",render);
+el("sort").addEventListener("change",render);
+el("mine").addEventListener("click",e=>{
+  const button=e.target.closest('[data-action="remove"]');
+  if(button)removeListing(button.dataset.id);
+});
+el("grid").addEventListener("click",e=>{
+  const button=e.target.closest('[data-action="whatsapp"]');
+  if(button)whatsapp(button.dataset.id);
+});
+el("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const rawPhone=el("phone").value.trim();
+  const normalized=rawPhone.replace(/[\s()-]/g,"");
+  if(!/^(\+?\d{10,15})$/.test(normalized)){
+    notify("Enter a WhatsApp number with country code, e.g. 2567XXXXXXXX.");
+    return;
+  }
+  const x={
+    id:"seller-"+Date.now(),
+    shop:el("shop").value.trim(),
+    phone:normalized,
+    name:el("title").value.trim(),
+    description:el("description").value.trim(),
+    price:Number(el("price").value),
+    cat:el("category").value,
+    place:el("place").value.trim(),
+    emoji:"🛍️"
+  };
+  if(!x.shop||!x.name||!x.place||!Number.isFinite(x.price)||x.price<=0){
+    notify("Please complete the required fields and enter a price above zero.");
+    return;
+  }
+  mine.unshift(x);
+  if(!saveMine()){mine.shift();return;}
+  items=[...demo,...mine];
+  render();
+  renderMine();
+  e.target.reset();
+  notify("Listing saved on this device. It is not public yet.");
+  el("mine").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+render();
+renderMine();
+</script></body></html>
